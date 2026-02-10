@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<main>
+        <h1>CreateExpense</h1>
+<form method="post">
+  {% csrf_token %}
+<p>
+       <label for="id_amount">Amount: </label>
+        <input type="number" name="amount"  id="id_amount" required>
+   </p>
+    <p>
+        <label for="id_category">Category</label>
+        <select name="category" id="id_category" required>
+            <option value="">Select Values</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Others">Others</option>
+
+        </select>
+    </p>
+  <p>
+       <label for="id_date">Date: </label>
+        <input type="date" name="date" id="id_date" required>
+   </p>
+  <button type="submit">Submit</button>
+</form>
+</main>
+{% endblock %}

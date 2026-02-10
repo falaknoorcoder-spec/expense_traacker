@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Are you sure? You want to delete </h1>
+
+<form method="post">
+    {% csrf_token %}
+<button type="submit" class="btn1">Delete</button>
+<button type="button" class="btn1"><a href="{% url 'listExpense' %}">Cancel</a></button>
+    </form>
+
+{% endblock %}

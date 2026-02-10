@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get">
+   {% csrf_token %}
+    <label for="id_month">Enter Month Name</label>
+    <input type="month" name="month" id="id_month"  value="{{request.GET.month}}">
+    <button type="submit" class="btn2">Filter</button>
+</form>
+
+{% if request.GET.month %}
+    <div class="showTotal">
+        Your Total Expense for this month: {{request.GET.month}}
+        is <strong>{{total}}</strong>
+    </div>
+{% endif %}
+{% endblock %}

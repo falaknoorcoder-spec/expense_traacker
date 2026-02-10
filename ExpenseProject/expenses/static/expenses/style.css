@@ -1,0 +1,163 @@
+*{
+    box-sizing: border-box;
+}
+
+main{
+    background-color: rgba(1, 1, 16, 0.929);
+    border-radius: 10px;
+    max-width: 400px;
+    padding: 10px;
+    color: aliceblue;
+    margin: 40px auto 0px;
+
+}
+h1{
+    text-align: center;
+}
+form p{
+    margin-block: 20px;
+}
+form p label{
+    display: block;
+    margin-bottom: 6px;
+}
+form p input{
+    width: 100%;
+    padding: 10px 5px;
+    background-color: transparent;
+    border-radius: 10px;
+    border: 2px solid aliceblue;
+    color: inherit;
+}
+h2{
+    color: red;
+}
+form button{
+    background-color: rgb(19, 19, 209);
+    color: inherit;
+    border-radius: 20px;
+    border: none;
+    display: block;
+    width: 100%;
+    padding: 15px 5px;
+    font-size: 14px;
+    margin-block: 25px;
+    cursor: pointer;
+}
+select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+header{
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+header .listForm {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+    padding-inline: 20px;
+}
+.listForm p {
+    display: flex;
+    flex-direction: column;
+}
+.listForm label {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.listForm input,
+.listForm select {
+    font-size: 12px;
+    padding: 6px 8px;
+
+    border: 0.5px solid #ccc;
+    border-radius: 4px;
+}
+.listForm input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* Button */
+.listForm button {
+    padding: 7px 12px;
+    font-size: 12px;
+
+    width: 90px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+
+    background-color: #4f46e5;
+    color: white;
+    cursor: pointer;
+}
+
+.listForm button:hover {
+    background-color: #4338ca;
+}
+.table {
+    margin: 20px;
+}
+.table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+}
+.table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #c3d1eeac;
+    color: #333;
+    text-align: center;
+}
+.link{
+    display: flex;
+    gap: 15px;
+    justify-content: space-evenly;
+}
+.link button a{
+    color: #ccc;
+    font-size: 18px;
+    text-decoration: none;
+}
+.link button{
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    outline: 2px solid #ccc;
+    background-color: rgb(191, 84, 84);
+
+}
+btn1{
+color:white;
+
+}
+.btn1 a{
+color:white;
+text-decoration:none;
+}
+
+
+.showTotal{
+margin-top:24px;
+font-size:18px;
+text-align:center;
+}
+.btn2{
+color:white;
+width:30%;
+
+}

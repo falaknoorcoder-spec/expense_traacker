@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<main>
+        <h1>UpdateExpense</h1>
+<form method="post">
+  {% csrf_token %}
+
+<p>
+       <label for="id_amount">Amount: </label>
+        <input type="number" name="amount"  id="id_amount" value={{expense.amount}}>
+   </p>
+    <p>
+        <label for="id_category">Category</label>
+        <select name="category" id="id_category" required >
+            <option value="" selected>Select Values</option>
+            <option value="Food" {% if expense.category == "Food" %}selected{% endif %}>Food</option>
+            <option value="Travel" {% if expense.category == "Travel" %}selected{% endif %}>Travel</option>
+            <option value="Bills" {% if expense.category == "Bills" %}selected{% endif %}>Bills</option>
+            <option value="Others" {% if expense.category == "Others" %}selected{% endif %}>Others</option>
+
+        </select>
+    </p>
+  <p>
+       <label for="id_date">Date: </label>
+        <input type="date" name="date" id="id_date" required value={{expense.date|date:'Y-m-d'}}>
+   </p>
+  <button type="submit">Submit</button>
+    <button class="btn1" type="button"> <a href="{% url 'listExpense' %}">Cancel</a></button>
+</form>
+</main>
+{% endblock %}

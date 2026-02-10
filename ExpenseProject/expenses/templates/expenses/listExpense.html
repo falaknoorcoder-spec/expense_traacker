@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header>
+<form method="get" class="listForm">
+     {% csrf_token %}
+    <p>
+        <label for="id_startDate">Start Date: </label>
+        <input type="date" name="startDate"  id="id_startDate" value="{{request.GET.startDate}}">
+    </p>
+     <p>
+        <label for="id_endDate">End Date: </label>
+        <input type="date" name="endDate" id="id_endDate"  value="{{request.GET.endDate}}">
+    </p>
+    <p>
+        <label for="id_category">Category</label>
+        <select name="category" id="id_category" value="{{request.GET.category}}" >
+            <option value="">Select Values</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Others">Others</option>
+
+        </select>
+    </p>
+
+    <button type="submit">Filter</button>
+
+</form>
+</header>
+     <div class="table">
+
+        <table>
+
+            <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+            {% if allExpenses %}
+        {% for expense in allExpenses %}
+            <tr>
+                <td>{{expense.category}}</td>
+                <td>{{ expense.amount}}</td>
+                <td>{{ expense.date}}</td>
+                <td><button><a href="{% url 'updateExpense' expense.id %}">Update</a></button></td>
+                <td><button><a href="{% url 'deleteExpense' expense.id %}">Delete</a></button></td>
+
+            </tr>
+    {% endfor %}
+            {% else %}
+    <p>No expenses found.</p>
+    {% endif %}
+        </table>
+     </div>
+<div class="link">
+    <button><a href="{% url 'createExpense' %}">Create</a></button>
+
+</div>
+{% endblock %}

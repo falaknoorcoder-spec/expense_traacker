@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<main>
+        <h1>Login</h1>
+   <form method="post">
+  {% csrf_token %}
+<p>
+       <label for="id_username">User Name: </label>
+        <input type="text" name="username"  id="id_username">
+   </p>
+  <p>
+       <label for="id_password">Password: </label>
+        <input type="password" name="password" id="id_password">
+   </p>
+  <button type="submit">Login</button>
+       <button type="button" class="btn1"><a href="{% url 'signup' %}">Register</a></button>
+</form>
+    {% if error %}
+<h2>{{error}}</h2>
+{% endif %}
+</main>
+
+{% endblock %}

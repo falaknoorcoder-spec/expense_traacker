@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header>
+<form method="get" class="listForm">
+        <p>
+        <label for="id_number">page</label>
+        <input type="number" name="page" id="id_number" value="{{request.GET.page | default:0}}">
+    </p>
+    <button type="submit">Filter</button>
+
+</form>
+</header>
+</header>
+     <div class="table">
+
+        <table>
+
+            <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+            </tr>
+{% if expenses.object_list %}
+     {% for expense in expenses.object_list %}
+    <tr>
+                <td>{{expense.category}}</td>
+                <td>{{ expense.amount}}</td>
+                <td>{{ expense.date}}</td>
+
+            </tr>
+            {% endfor %}
+{% endif %}
+                   </table>
+     </div>
+<div>
+    {% if expenses.has_previous %}
+    <a href="{% url 'pagePagination' %}?page={{expenses.previous_page_number}}">Previous</a>
+    {% endif %}
+</div>
+<div>
+    {% if expenses.has_next %}
+    <a href="{% url 'pagePagination' %}?page={{expenses.next_page_number}}">Next</a>
+    {% endif %}
+
+</div>
+
+{% endblock %}
